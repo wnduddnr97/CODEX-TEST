@@ -1,0 +1,6 @@
+node_modules/
+github-upload-profile/
+scripts/upload_github.mjs
+preview.png
+preview-xlsx.png
+github-upload-*.png

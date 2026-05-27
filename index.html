@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data Insight OS</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro" aria-label="서비스 소개">
+        <p class="session">SESSION01 · DEMO</p>
+        <h1>오늘 만들어 보세요:<br />데이터 인사이트 변환기</h1>
+        <p class="lead">
+          엑셀 데이터를 붙여넣으면 Codex 스타일의 요약, 핵심 수치,
+          차트, 보고서 초안을 한 번에 만듭니다.
+        </p>
+
+        <div class="input-panel">
+          <div class="panel-header">
+            <strong>데이터 붙여넣기</strong>
+            <button id="sampleButton" type="button">샘플</button>
+          </div>
+          <label class="file-drop" for="fileInput">
+            <span>CSV/TSV/XLSX 파일을 선택하거나 이 영역에 끌어오세요</span>
+            <small>첫 번째 시트를 자동으로 읽어 분석합니다.</small>
+            <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.xlsx" />
+          </label>
+          <textarea
+            id="dataInput"
+            spellcheck="false"
+            placeholder="엑셀에서 표를 복사해서 여기에 붙여넣으세요. 첫 줄은 헤더로 인식합니다."
+          ></textarea>
+          <div class="actions">
+            <button id="analyzeButton" class="primary" type="button">분석하기</button>
+            <button id="clearButton" class="secondary" type="button">초기화</button>
+          </div>
+          <p class="hint">CSV, 탭 구분, 엑셀 복사 데이터 모두 지원합니다.</p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="분석 작업 공간">
+        <div class="steps" aria-label="작업 단계">
+          <article class="step active" data-step="1">
+            <span>1</span>
+            <div>
+              <h2>데이터 붙여넣기</h2>
+              <p>엑셀에서 복사한 수치를 입력창에 그대로</p>
+            </div>
+          </article>
+          <article class="step" data-step="2">
+            <span>2</span>
+            <div>
+              <h2>자동 분석 & 시각화</h2>
+              <p>핵심 수치 3가지 추출 + 차트 이미지 생성</p>
+            </div>
+          </article>
+          <article class="step" data-step="3">
+            <span>3</span>
+            <div>
+              <h2>보고서 초안 출력</h2>
+              <p>결론·시사점이 담긴 요약 보고서 자동 작성</p>
+            </div>
+          </article>
+          <article class="step" data-step="4">
+            <span>4</span>
+            <div>
+              <h2>파일 저장</h2>
+              <p>분석 데이터와 보고서를 원하는 형태로 저장</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="result-grid">
+          <section class="metrics" aria-label="핵심 지표">
+            <div class="result-header">
+              <p>INSIGHT</p>
+              <h2>핵심 수치</h2>
+            </div>
+            <div class="control-row">
+              <label>
+                분석 기준
+                <select id="columnSelect" disabled>
+                  <option>수치 열 자동 선택</option>
+                </select>
+              </label>
+            </div>
+            <div id="metricCards" class="metric-cards">
+              <div class="empty">분석할 데이터를 기다리는 중입니다.</div>
+            </div>
+          </section>
+
+          <section class="chart-card" aria-label="자동 차트">
+            <div class="result-header">
+              <p>CHART</p>
+              <h2>자동 시각화</h2>
+            </div>
+            <div class="control-row">
+              <label>
+                차트 유형
+                <select id="chartType">
+                  <option value="bar">막대</option>
+                  <option value="line">라인</option>
+                </select>
+              </label>
+              <button id="downloadChart" type="button" disabled>차트 PNG 저장</button>
+            </div>
+            <canvas id="chartCanvas" width="920" height="420"></canvas>
+          </section>
+
+          <section class="data-card" aria-label="데이터 미리보기">
+            <div class="result-header">
+              <p>DATA</p>
+              <h2>데이터 미리보기</h2>
+            </div>
+            <div id="tablePreview" class="table-preview">
+              <div class="empty">데이터를 분석하면 표 미리보기가 표시됩니다.</div>
+            </div>
+          </section>
+
+          <section class="report-card" aria-label="보고서 초안">
+            <div class="result-header">
+              <p>REPORT</p>
+              <h2>보고서 초안</h2>
+            </div>
+            <div id="reportOutput" class="report-output">
+              데이터를 분석하면 여기에 자동 보고서가 생성됩니다.
+            </div>
+            <div class="download-row">
+              <button id="downloadCsv" type="button" disabled>CSV 저장</button>
+              <button id="downloadReport" type="button" disabled>보고서 저장</button>
+              <button id="printReport" type="button" disabled>PDF 출력</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
